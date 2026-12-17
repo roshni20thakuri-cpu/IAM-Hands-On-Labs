@@ -1,55 +1,18 @@
-# Lab 02 - Enterprise SAML 2.0 Single Sign-On Integration
+# Lab 02 - Microsoft Entra ID SAML 2.0 SSO Integration
 
-## Microsoft Entra ID | Identity and Access Management
+## Overview
 
-### Project Overview
+This hands-on IAM lab demonstrates SAML 2.0 Single Sign-On (SSO)
+integration between Microsoft Entra ID and Microsoft Entra SAML Toolkit.
 
-This hands-on IAM project demonstrates the implementation of
-SAML 2.0 Single Sign-On (SSO) between Microsoft Entra ID and
-Microsoft Entra SAML Toolkit.
+Microsoft Entra ID acts as the Identity Provider (IdP), while
+Microsoft Entra SAML Toolkit acts as the Service Provider (SP).
 
-The purpose of this lab was to understand how an organization
-integrates a third-party application with Microsoft Entra ID
-to provide centralized authentication.
+The objective was to configure SAML authentication, establish trust
+between both applications, assign a test user, and verify successful
+authentication.
 
-In this lab, I configured Microsoft Entra ID as the Identity
-Provider (IdP) and Microsoft Entra SAML Toolkit as the
-Service Provider (SP).
-
-I configured SAML authentication settings, established trust
-between both systems, assigned a test user, and verified
-authentication using Microsoft Entra sign-in logs.
----
-
-## 1. Project Objectives
-
-The objectives of this lab were to:
-
-- Create an Enterprise Application in Microsoft Entra ID.
-- Understand the Identity Provider and Service Provider relationship.
-- Configure SAML 2.0 Single Sign-On.
-- Configure Identity Provider authentication endpoints.
-- Exchange SAML signing certificate information.
-- Configure Entity ID, ACS URL, and Sign-on URL.
-- Assign a test user to the Enterprise Application.
-- Test application access through Microsoft My Apps.
-- Verify authentication using Microsoft Entra sign-in logs.
-
----
-
-## 2. Lab Environment
-
-| Component | Configuration |
-|-----------|---------------|
-| Identity Provider | Microsoft Entra ID |
-| Service Provider | Microsoft Entra SAML Toolkit |
-| Authentication Protocol | SAML 2.0 |
-| Test User | Mike |
-| Enterprise Application | Microsoft Entra SAML Toolkit |
-| Lab Environment | Personal Microsoft Entra ID Tenant |
-| Management Portal | Microsoft Entra Admin Center |
-
-### Technologies Used
+## Technologies Used
 
 - Microsoft Entra ID
 - Microsoft Entra SAML Toolkit
@@ -58,468 +21,112 @@ The objectives of this lab were to:
 - SAML Signing Certificates
 - Microsoft My Apps
 - Microsoft Entra Sign-in Logs
----
 
-# 3. Create the Enterprise Application
+## Lab Environment
 
-### Objective
-
-Add Microsoft Entra SAML Toolkit to Microsoft Entra ID
-as an Enterprise Application.
-
-### Implementation
-
-1. Signed in to Microsoft Entra Admin Center.
-2. Navigated to Enterprise Applications.
-3. Selected New Application.
-4. Searched for Microsoft Entra SAML Toolkit.
-5. Selected the application from the gallery.
-6. Created the Enterprise Application.
-
-### Screenshot 1: Enterprise Application Overview
-
-![Microsoft Entra SAML Toolkit Enterprise Application](01-Enterprise-App-Overview.png)
-
-### Result
-
-Successfully created Microsoft Entra SAML Toolkit
-as an Enterprise Application in Microsoft Entra ID.
+| Component | Configuration |
+|-----------|---------------|
+| Identity Provider | Microsoft Entra ID |
+| Service Provider | Microsoft Entra SAML Toolkit |
+| Protocol | SAML 2.0 |
+| Test User | Mike |
+| Environment | Personal Entra ID Lab |
 
 ---
 
-# 4. Prepare Microsoft Entra SAML Toolkit
+## 1. Create Enterprise Application
 
-### Objective
+Added Microsoft Entra SAML Toolkit from the Microsoft Entra
+Enterprise Application gallery.
 
-Prepare the Service Provider application for
-SAML authentication.
+![Enterprise Application](01-Enterprise-App-Overview.png)
 
-### Implementation
+## 2. Configure Identity Provider Settings
 
-1. Opened the Microsoft Entra SAML Toolkit website.
-2. Registered or signed in using the test account.
-3. Opened the SAML Configuration section.
-4. Reviewed the application's SAML requirements.
+Configured the Microsoft Entra ID Login URL, Identifier,
+Logout URL, and SAML signing certificate in the SAML Toolkit.
 
-The Toolkit requires:
+![Identity Provider Configuration](03-Toolkit-IdP-Settings.png)
 
-- Identity Provider Login URL
-- Identity Provider Identifier
-- Logout URL
-- SAML Signing Certificate
-The Toolkit also provides the Service Provider information
-required for the Entra ID configuration.
+## 3. Obtain Service Provider URLs
 
-### Screenshot 2: SAML Toolkit Configuration Page
+Created the SAML connection and obtained the Entity ID,
+Assertion Consumer Service (ACS) URL, and SP-Initiated Login URL.
 
-![SAML Toolkit Configuration Page](02-Toolkit-Configuration-Start.png)
+![Service Provider URLs](04-Toolkit-SP-URLs.png)
 
-### Result
+## 4. Configure SAML in Microsoft Entra ID
 
-Prepared the SAML Toolkit application for
-Identity Provider configuration.
-
----
-
-# 5. Configure Microsoft Entra ID as the Identity Provider
-
-### Objective
-
-Establish trust between Microsoft Entra ID and
-Microsoft Entra SAML Toolkit.
-
-### Implementation
-
-In Microsoft Entra ID:
-
-1. Opened the Microsoft Entra SAML Toolkit Enterprise Application.
-2. Navigated to Single Sign-On.
-3. Selected SAML.
-4. Located the Identity Provider configuration information.
-5. Obtained the Microsoft Entra Identifier.
-6. Obtained the Login URL and Logout URL.
-7. Downloaded the SAML signing certificate.
-
-In Microsoft Entra SAML Toolkit:
-
-1. Opened the SAML configuration creation page.
-2. Entered the Identity Provider Login URL.
-3. Entered the Microsoft Entra Identifier.
-4. Entered the Logout URL.
-5. Uploaded the SAML signing certificate.
-6. Created the SAML connection.
-
-### Screenshot 3: Identity Provider Configuration
-
-![Identity Provider Settings](03-Toolkit-IdP-Settings.png)
-
-### Explanation
-
-The Login URL identifies the endpoint used
-for authentication with Microsoft Entra ID.
-
-The Identity Provider Identifier identifies
-Microsoft Entra ID as the trusted Identity Provider.
-
-The SAML signing certificate allows the Service Provider
-to verify the signature on SAML assertions.
-
-### Result
-
-Configured the Identity Provider information
-in Microsoft Entra SAML Toolkit.
-
----
-
-# 6. Obtain Service Provider Configuration Values
-
-### Objective
-Obtain the Service Provider URLs required to
-complete SAML configuration in Microsoft Entra ID.
-
-### Implementation
-
-After creating the SAML connection, the Toolkit
-generated the following URLs:
-
-**Entity ID**
-
-    https://samltoolkit.azurewebsites.net
-
-**Assertion Consumer Service (ACS) URL**
-
-    https://samltoolkit.azurewebsites.net/SAML/Consume/25665
-
-**SP-Initiated Login URL**
-
-    https://samltoolkit.azurewebsites.net/SAML/Login/25665
-
-### Screenshot 4: Service Provider URLs
-
-![Service Provider Login and ACS URLs](04-Toolkit-SP-URLs.png)
-
-### Explanation
-
-**Entity ID**
-
-Uniquely identifies the Service Provider.
-
-**ACS URL**
-
-The endpoint where the Service Provider receives
-the SAML authentication response.
-
-**SP-Initiated Login URL**
-
-The application URL used to begin the SAML
-authentication process.
-
-### Result
-
-Obtained the Service Provider URLs needed
-to configure SAML authentication in Entra ID.
-
----
----
-
-# 7. Configure Basic SAML Settings in Microsoft Entra ID
-
-### Objective
-
-Configure Microsoft Entra ID to recognize
-the SAML Toolkit Service Provider.
-
-### Implementation
-
-Navigated to:
-
-Microsoft Entra ID > Enterprise Applications >
-Microsoft Entra SAML Toolkit > Single Sign-On
-
-Selected SAML and opened Basic SAML Configuration.
-
-Entered the following values:
+Configured the following settings:
 
 | Setting | Value |
 |---------|-------|
-| Identifier | https://samltoolkit.azurewebsites.net |
-| Reply URL | https://samltoolkit.azurewebsites.net/SAML/Consume/25665 |
-| Sign-on URL | https://samltoolkit.azurewebsites.net/SAML/Login/25665 |
-
-### Screenshot 5: Basic SAML Configuration
+| Entity ID | `https://samltoolkit.azurewebsites.net` |
+| ACS URL | `https://samltoolkit.azurewebsites.net/SAML/Consume/25665` |
+| Sign-on URL | `https://samltoolkit.azurewebsites.net/SAML/Login/25665` |
 
 ![Basic SAML Configuration](05-Entra-Basic-SAML-Settings.png)
 
-### Save Configuration
-
-After entering the required values,
-I saved the Basic SAML Configuration.
-
-Microsoft Entra ID displayed a successful
-configuration notification.
-
-### Screenshot 6: SAML Configuration Saved
+Verified that the configuration was saved successfully.
 
 ![SAML Configuration Saved](06-Entra-SAML-Saved.png)
 
-### Result
+## 5. Assign Test User
 
-Successfully configured and saved the
-Service Provider information in Microsoft Entra ID.
+Assigned the test user Mike to Microsoft Entra SAML Toolkit
+through Enterprise Applications > Users and Groups.
 
----
-# 8. Assign Test User to the Enterprise Application
+![User Assignment](08-Toolkit-User-Assigned.png)
 
-### Objective
+## 6. Test SAML Single Sign-On
 
-Allow the test user Mike to access
-Microsoft Entra SAML Toolkit.
+Verified that Microsoft Entra SAML Toolkit appeared
+in Mike's Microsoft My Apps dashboard.
 
-### Initial Verification
+![Microsoft My Apps](09-Toolkit-In-My-Apps.png)
 
-Opened Mike's user account in Microsoft Entra ID
-and reviewed the Applications section.
+Opened the SP-Initiated Login URL and tested authentication.
 
-No application assignments were initially displayed.
+![SAML Login Page](10-SP-Initiated-Login.png)
 
-### Screenshot 7: Initial Application Assignments
+## 7. Verify Successful Authentication
 
-![Initial User Application Assignments](07-User-Apps-Before-Assignment.png)
+Reviewed Microsoft Entra ID sign-in logs for Mike.
 
-### Implementation
+The sign-in event confirmed:
 
-1. Opened Microsoft Entra SAML Toolkit Enterprise Application.
-2. Navigated to Users and Groups.
-3. Selected Add User/Group.
-4. Selected the test user Mike.
-5. Assigned the user to the application.
-6. Verified the assignment.
-
-### Screenshot 8: User Assignment
-
-![Microsoft Entra SAML Toolkit User Assignment](08-Toolkit-User-Assigned.png)
-
-### Result
-
-Successfully assigned Mike to
-Microsoft Entra SAML Toolkit.
-
----
-# 9. Verify Application Access Using Microsoft My Apps
-
-### Objective
-
-Verify that the assigned Enterprise Application
-is available to the test user.
-
-### Implementation
-
-1. Opened https://myapps.microsoft.com.
-2. Signed in using Mike's account.
-3. Opened the My Apps dashboard.
-4. Verified that Microsoft Entra SAML Toolkit
-   appeared in the application list.
-
-### Screenshot 9: Microsoft My Apps
-
-![Microsoft Entra SAML Toolkit in My Apps](09-Toolkit-In-My-Apps.png)
-
-### Result
-
-Microsoft Entra SAML Toolkit appeared
-in Mike's My Apps dashboard.
-
-This confirmed that the application was
-available to the assigned user.
-
----
-# 10. Test SP-Initiated SAML Authentication
-
-### Objective
-
-Test the SAML authentication flow initiated
-from the Service Provider.
-
-### Implementation
-
-1. Opened the SAML Toolkit SP-Initiated Login URL.
-2. Selected the Log in option.
-3. Used the configured Microsoft Entra ID test account.
-4. Tested the authentication flow.
-5. Reviewed the resulting application session.
-
-### SP-Initiated Login URL
-
-    https://samltoolkit.azurewebsites.net/SAML/Login/25665
-
-### Screenshot 10: SAML Login Page
-
-![SP-Initiated SAML Login](10-SP-Initiated-Login.png)
-
-### Screenshot 11: SAML Toolkit Application
-
-![Microsoft Entra SAML Toolkit Home Page](11-Toolkit-Home-Page.png)
-
-### Result
-
-Accessed the SAML Toolkit application
-and proceeded through the authentication workflow.
-
-The Microsoft Entra sign-in logs were reviewed
-to verify the authentication result.
-
----
-# 11. Verify Authentication Using Microsoft Entra Sign-in Logs
-
-### Objective
-
-Verify that Microsoft Entra ID recorded a
-successful authentication event for
-Microsoft Entra SAML Toolkit.
-
-### Implementation
-
-1. Opened Microsoft Entra Admin Center.
-2. Navigated to Users.
-3. Selected the test user Mike.
-4. Opened Sign-in Logs.
-5. Selected the relevant authentication event.
-6. Reviewed the authentication status.
-7. Verified the application associated with the event.
-
-### Authentication Results
-
-| Field | Result |
-|-------|--------|
-| Test User | Mike |
-| Application | Microsoft Entra SAML Toolkit |
-| Authentication Status | Success |
-| Authentication Requirement | Single-factor authentication |
-| Date | December 17, 2026 |
-
-### Screenshot 12: Successful Authentication
-
-![Successful Authentication Event](12-Signin-Success-Details.png)
-
----
-## 11.1 Review Device Information
-
-Reviewed the device information associated
-with the authentication event.
-
-| Field | Result |
-|-------|--------|
-| Browser | Microsoft Edge |
-| Operating System | Windows 10 |
-| Device Compliant | No |
-| Device Managed | No |
-
-### Screenshot 13: Device Information
-
-![Authentication Device Information](13-Signin-Device-Details.png)
-
----
-
-## 11.2 Verify the Application Name
-
-Reviewed the Basic Info section of the
-successful authentication event.
-
-Confirmed:
-
-- User: Mike
 - Application: Microsoft Entra SAML Toolkit
-- Status: Success
+- User: Mike
+- Authentication Status: Success
+- Authentication Requirement: Single-factor authentication
 
-### Screenshot 14: Verified Application Sign-in
+![Successful SAML Sign-in](14-Toolkit-Signin-Verified.png)
 
-![Verified Microsoft Entra SAML Toolkit Sign-in](14-Toolkit-Signin-Verified.png)
+## Results
 
-### Result
+| Test | Result |
+|------|--------|
+| Enterprise Application Created | Passed |
+| SAML Configuration Saved | Passed |
+| User Assigned | Passed |
+| Application Visible in My Apps | Passed |
+| Authentication Verified in Sign-in Logs | Passed |
 
-Microsoft Entra ID successfully recorded
-an authentication event associated with
-Microsoft Entra SAML Toolkit.
+## Key Learnings
 
----
-# 12. Testing and Validation Summary
+- Configuring SAML 2.0 Single Sign-On
+- Understanding Identity Provider and Service Provider relationships
+- Configuring Entity ID and ACS URL
+- Establishing trust using SAML signing certificates
+- Managing Enterprise Application assignments
+- Verifying authentication using Microsoft Entra sign-in logs
 
-| Test | Expected Result | Observed Result |
-|------|-----------------|-----------------|
-| Enterprise Application Creation | Application created | Passed |
-| Identity Provider Configuration | Settings configured | Passed |
-| SAML Certificate Configuration | Certificate selected | Passed |
-| Basic SAML Configuration | Settings saved | Passed |
-| User Assignment | Mike assigned | Passed |
-| Microsoft My Apps | Application visible | Passed |
-| Application Authentication | Successful sign-in | Passed |
-| Sign-in Log Verification | Application shows Success | Passed |
+## Reference
 
----
-
-# 13. Security Considerations
-
-- SAML 2.0 enables federated authentication between an
-  Identity Provider and Service Provider.
-- SAML signing certificates help protect the integrity
-  and authenticity of authentication assertions.
-- Entity ID and ACS URL values must match the
-  Service Provider configuration.
-- Enterprise Application assignments help manage
-  application access.
-- Microsoft Entra sign-in logs provide authentication evidence.
-- SAML signing certificates should be monitored for expiration.
-- Successful authentication does not automatically
-  mean MFA was enforced.
-- Conditional Access can provide additional
-  authentication and access controls.
-
----
-# 14. Key Learnings
-
-Through this project, I gained hands-on experience with:
-
-- Microsoft Entra ID Enterprise Applications
-- SAML 2.0 Single Sign-On
-- Identity Provider and Service Provider integration
-- SAML Entity ID configuration
-- Assertion Consumer Service URLs
-- SP-Initiated authentication
-- SAML signing certificates
-- Enterprise Application user assignments
-- Microsoft My Apps
-- Microsoft Entra sign-in log verification
-- Enterprise authentication troubleshooting
+[Microsoft Entra SAML Toolkit Configuration Guide](https://learn.microsoft.com/en-us/entra/identity/saas-apps/saml-toolkit-tutorial)
 
 ---
 
-# 15. Future Improvements
-
-- Test access denial for unassigned users.
-- Configure group-based application assignments.
-- Investigate SAML NameID and claims mapping.
-- Configure Conditional Access for the application.
-- Practice troubleshooting incorrect SAML URLs.
-- Implement OAuth 2.0 and OpenID Connect
-  in a separate application integration lab.
-
----
-
-# 16. References
-
-Microsoft Learn - Configure Microsoft Entra SAML Toolkit:
-
-https://learn.microsoft.com/en-us/entra/identity/saas-apps/saml-toolkit-tutorial
-
----
-
-## Author
-
-**Roshani Thapa**
-
-- Microsoft SC-300 Certified
-- CompTIA Security+ Certified
-
+**Author:** Roshani Thapa  
+**Certification:** Microsoft SC-300 | CompTIA Security+  
 **Project Type:** Personal IAM Hands-on Lab
-
-
